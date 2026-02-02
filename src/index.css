@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-dark-900 text-dark-100;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Card component */
+  .card {
+    @apply bg-dark-800 rounded-2xl p-6 border border-dark-700;
+  }
+  
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-dark-600 hover:bg-dark-750;
+  }
+  
+  /* Button variants */
+  .btn {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200 
+           focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-accent-primary text-white hover:bg-indigo-600 
+           focus:ring-accent-primary active:scale-[0.98];
+  }
+  
+  .btn-secondary {
+    @apply btn bg-dark-700 text-dark-100 hover:bg-dark-600 
+           focus:ring-dark-500 active:scale-[0.98];
+  }
+  
+  .btn-success {
+    @apply btn bg-accent-success text-white hover:bg-green-600 
+           focus:ring-accent-success active:scale-[0.98];
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-dark-300 hover:bg-dark-800 hover:text-dark-100
+           focus:ring-dark-500;
+  }
+  
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 bg-dark-800 border border-dark-600 rounded-xl
+           text-dark-100 placeholder-dark-500
+           focus:outline-none focus:ring-2 focus:ring-accent-primary focus:border-transparent
+           transition-all duration-200;
+  }
+  
+  .input-large {
+    @apply input text-2xl py-4 text-center font-medium;
+  }
+  
+  /* Status badge */
+  .badge {
+    @apply px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-new {
+    @apply badge bg-status-new/20 text-status-new;
+  }
+  
+  .badge-learning {
+    @apply badge bg-status-learning/20 text-status-learning;
+  }
+  
+  .badge-almost {
+    @apply badge bg-status-almost/20 text-status-almost;
+  }
+  
+  .badge-mastered {
+    @apply badge bg-status-mastered/20 text-status-mastered;
+  }
+  
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 bg-dark-700 rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500 ease-out;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-primary to-accent-secondary bg-clip-text text-transparent;
+  }
+  
+  .bg-gradient-primary {
+    @apply bg-gradient-to-r from-accent-primary to-accent-secondary;
+  }
+  
+  /* Animation utilities */
+  .animate-in {
+    animation: fadeIn 0.3s ease-out, slideUp 0.3s ease-out;
+  }
+}
